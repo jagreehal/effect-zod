@@ -1,6 +1,6 @@
 {
   "name": "effect-zod",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Convert schemas between Effect v4 and Zod v4, in both directions: types, checks, transformations and messages included.",
   "keywords": [
     "effect",
