@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    if: github.repository == 'jagreehal/effect-zod'
+    environment: release
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # npm 12 prints `npm info --json` as an array; changeset publish expects an object.
+      - run: npm install -g npm@11
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      # With changesets pending, opens or updates the release pull request; otherwise publishes
+      # any version not yet on npm. `pnpm release` runs the checks and tests first.
+      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          version-script: pnpm version-packages
+          publish-script: pnpm release
+          commit-message: 'chore: release'
+          pr-title: 'chore: release'
+        env:
+          NPM_CONFIG_PROVENANCE: true

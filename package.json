@@ -1,0 +1,70 @@
+{
+  "name": "effect-zod",
+  "version": "0.0.1",
+  "description": "Convert schemas between Effect v4 and Zod v4, in both directions: types, checks, transformations and messages included.",
+  "keywords": [
+    "effect",
+    "zod",
+    "schema",
+    "codec",
+    "standard-schema"
+  ],
+  "homepage": "https://github.com/jagreehal/effect-zod#readme",
+  "bugs": "https://github.com/jagreehal/effect-zod/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jagreehal/effect-zod.git"
+  },
+  "license": "MIT",
+  "author": "Jag Reehal",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "skills",
+    "README.md",
+    "NOTICE.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json",
+    "lint": "oxlint && dprint check",
+    "format": "dprint fmt",
+    "test": "vitest run",
+    "quality": "pnpm check && pnpm lint && pnpm test",
+    "prepack": "pnpm build",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "release": "pnpm quality && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^26.6.12",
+    "auto-anti-slop": "0.2.1",
+    "dprint": "^0.66.3",
+    "effect": "^4.2.1",
+    "fast-check": "^4.11.0",
+    "oxlint": "^1.97.0",
+    "tsrs": "7.1.0-beta.tsrs9",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.0",
+    "zod": "^4.6.0"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24"
+  }
+}
