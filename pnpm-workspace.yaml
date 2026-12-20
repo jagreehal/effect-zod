@@ -1,0 +1,7 @@
+minimumReleaseAge: 1440
+allowBuilds:
+  dprint: true
+  esbuild: false
+# Lint only: the patched minimatch, until eslint-plugin-sonarjs asks for it.
+overrides:
+  eslint-plugin-sonarjs>minimatch: ^11.0.8
